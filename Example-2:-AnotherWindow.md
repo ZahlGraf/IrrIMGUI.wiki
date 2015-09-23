@@ -175,6 +175,6 @@ Furthermore we add a Button "Send" next to the input field. If the button is pre
     ImGui::EndGroup();    
     ImGui::End();
 ```
-![Text Input Field](https://github.com/ZahlGraf/IrrIMGUI/blob/master/Doxygen/Images/Example2InputText.png)
+![Text Input Field](https://github.com/ZahlGraf/IrrIMGUI/blob/master/Doxygen/Images/Example2TextInput.png)
 
 Please look at the [IMGUI project side](https://github.com/ocornut/imgui) to learn more about the the possibilities you have with IMGUI.
