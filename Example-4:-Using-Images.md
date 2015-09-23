@@ -14,7 +14,7 @@ irr::video::IImage * pSpaceX = pDriver->createImageFromFile("../../media/SpaceX.
 
 * **Create an IGUITexture object out of the image:** Unfortunately you cannot use those `irr::video::IImage` object out of the box with the GUI system. Since the image is stored inside the CPU memory and not inside the GPU memory, where IMGUI expect to find them. Thus you first need to load the images into the GPU memory by creating a texture out of them.
 <br><br>
-The IrrIMGUI library allows you to creates textures of different sources the the method `GUI.createTexture(...)` from the `CGUIHandle` class. This method will create an `IrrIMGUI::IGUITexture` object and returns a pointer to it. This texture object contains all necessary information for displaying and managing the image. 
+The IrrIMGUI library allows you to creates textures of different sources with the method `GUI.createTexture(...)` from the `CGUIHandle` class. This method will create an `IrrIMGUI::IGUITexture` object and returns a pointer to it. This texture object contains all necessary information for displaying and managing the image. 
 ```cpp
   IrrIMGUI::IGUITexture * pSoyuzTex  = GUI.createTexture(pSoyuz);
   IrrIMGUI::IGUITexture * pSpaceXTex = GUI.createTexture(pSpaceX);
@@ -22,7 +22,7 @@ The IrrIMGUI library allows you to creates textures of different sources the the
 
 * **Drawing the image to the screen:** After creating the `IrrIMGUI::IGUITexture` object you can use it with every IMGUI image related function that expects an `ImTextureID` object. For example to simply draw an image to the window, just use the function `ImGui::Image(ImTextureID TextureObject, ImVec2 Size)`. 
 <br><br>
-The first argument `TextureObject` is the pointer or reference to `IrrIMGUI::IGUITexture`. It will be castes implicitly to an `ImTextureID` object. The second argument `Size` is the drawing size of this image. The image will be stretched to this size, when it differs from the original size.
+The first argument `TextureObject` is the pointer or reference to `IrrIMGUI::IGUITexture`. It will be casted implicitly to an `ImTextureID` object. The second argument `Size` is the drawing size of this image. The image will be stretched to this size, when it differs from the original size.
 ```cpp
     ImGui::Begin("Images");
 
@@ -38,7 +38,7 @@ The first argument `TextureObject` is the pointer or reference to `IrrIMGUI::IGU
 
 * **Free-up the memory for images:** When you create an `irr::video::IImage` object you need to free-up the memory, when you don't need this image object anymore. In context of the IMGUI you can free-up the memory after creating an `IrrIMGUI::IGUITexture` object. Just use the method `irr::video::IImage::drop()` for deleting the object.
 <br><br>
-Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you don't need this texture anymore for your GUI (for example after the main-loop). This could be done with the `GUI.deleteTexture(IGUITexture * pGUITexture)` method of the `CIMGUIHandle` class.
+Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you don't need this texture anymore for your GUI (for example after the main-loop). This can be done with the `GUI.deleteTexture(IGUITexture * pGUITexture)` method of the `CIMGUIHandle` class.
 <br><br> When you forget to delete a created texture before shut-down the IMGUI system by destroying the last `CIMGUIHandle` instance, the IrrIMGUI library will print an error message to the console. 
 
 ```cpp
@@ -52,9 +52,9 @@ Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you d
 
 * **Advanced Knowledge: Updating the content of a texture object:** If you want to change the image content of an GUI texture without creating a new `IrrIMGUI::IGUITexture` object you can reuse an existing object and update the image data by using the method `IGUIHandle::updateTexture(IGUITexture * pGUITexture, ...)`. 
 <br><br> 
-This methods needs at first argument a pointer to an `IrrIMGUI::IGUITexture` object, that should be updated and takes at further arguments the same ones that could be used for the `IGUIHandle::createTexture(...)` method. 
+This method needs at first argument a pointer to an `IrrIMGUI::IGUITexture` object, that should be updated. All further arguments are the same ones that could be used also for the `IGUIHandle::createTexture(...)` method. 
 <br><br>
-**Attention:** Basically you can call the `IGUIHandle::updateTexture(IGUITexture * pGUITexture, ...)` method from the main-loop. However dependent on the original source of this texture it may take a long time to do this update it. This could lead to major frame-rate drops. The original intention of this method is to update the content of an GUI texture with the content of an render target texture of Irrlicht. In this way you can draw the output of this render step directly to the GUI. 
+**Attention:** Basically you can call the `IGUIHandle::updateTexture(IGUITexture * pGUITexture, ...)` method from the main-loop. However dependent on the original source of this texture it may take a long time to do this update. This could lead to major frame-rate drops. The original intention of this method is to update the content of an GUI texture with the content of an render target texture of Irrlicht. In this way you can draw the output of this render step directly to the GUI. 
 <br><br>
 The update method will first check, if it can just reuse the existing GPU memory handle or if it needs to create a new handle. If it can reuse the existing one, the method will return very fast. If not, it may need to create a full copy of the image data inside the GPU memory. 
 <br><br>
