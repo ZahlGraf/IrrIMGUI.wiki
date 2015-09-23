@@ -48,7 +48,7 @@ Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you d
   GUI.deleteTexture(pSpaceXTex);
 ```
 
-* **Advanced Knowledge: Alternative sources of creating textures:** The `IrrIMGUI::IGUITexture` class is the universal handle for using all types of images inside the GUI. The `IGUIHandle::createTexture(...)` method can also create GUI textures from an `irr::video::ITexture` object from Irrlicht and also out of raw data. Look at the [API documentation](TODO) to understand all possibilities of creating GUI texture objects. 
+* **Advanced Knowledge: Alternative sources of creating textures:** The `IrrIMGUI::IGUITexture` class is the universal handle for using all types of images inside the GUI. The `IGUIHandle::createTexture(...)` method can also create GUI textures from an `irr::video::ITexture` object from Irrlicht. Look at the [API documentation](http://zahlgraf.github.io/IrrIMGUI/class_irr_i_m_g_u_i_1_1_c_i_m_g_u_i_handle.html#CreateTextures) to understand all possibilities of creating GUI texture objects. 
 
 * **Advanced Knowledge: Updating the content of a texture object:** If you want to change the image content of an GUI texture without creating a new `IrrIMGUI::IGUITexture` object you can reuse an existing object and update the image data by using the method `IGUIHandle::updateTexture(IGUITexture * pGUITexture, ...)`. 
 <br><br> 
