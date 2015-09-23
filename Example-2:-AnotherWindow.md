@@ -106,4 +106,75 @@ You can simply create several groups of radio-buttons by using a different integ
 ```
 ![Radio Buttons](https://github.com/ZahlGraf/IrrIMGUI/blob/master/Doxygen/Images/Example2RadioButton.png)
 
-* **Slider elements:** To input numerical values graphically you can use slider elements 
+* **Slider elements:** To input numerical values graphically you can use slider elements. Create them with the function `ImGui::SliderFloat(char const * pLabel, float *pValue, float Min, float Max)`. The argument `pLabel` specifies the string that is rendered next to the Slider, `pValue` is a pointer to float variable where the value is stored and `Min` and `Max` are the minimum and maximum slider positions. 
+```cpp
+
+    // Create the following variables outside of the main-loop:
+    //  int RadioButtonValue = 1;
+    //  float SliderValue1 = 0.0f;
+    //  float SliderValue2 = 0.5f;
+
+    ImGui::Begin("Control Interface", NULL, ImGuiWindowFlags_ShowBorders);
+    ImGui::BeginGroup();
+
+    // vertically aligned radio buttons
+    ImGui::RadioButton("Number 1", &RadioButtonValue, 1);
+    ImGui::RadioButton("Number 2", &RadioButtonValue, 2);
+    ImGui::RadioButton("Number 3", &RadioButtonValue, 3);
+
+    // align group 1 and group 2 horizontally
+    ImGui::SameLine(0.0f, 10.0f);
+    ImGui::BeginGroup();
+
+    ImGui::SliderFloat("Value 1", &SliderValue1, 0.0f, 10.0f);
+    ImGui::SliderFloat("Value 2", &SliderValue2, 0.1f, 0.9f);
+
+    ImGui::EndGroup();    
+    ImGui::End();
+```
+![Slider](https://github.com/ZahlGraf/IrrIMGUI/blob/master/Doxygen/Images/Example2Slider.png)
+
+* **Text input:** To create a text input field use the function `ImGui::InputText(char const *pLabel, char * pCharArray, int ArraySize, int Flags)`. The argument `pLabel` specifies the text next to the input element. The argument `pCharArray` is a pointer to a character array, where IMGUI will store the text from the input field. With `ArraySize` you have to specify the size of that array, to prevent IMGUI from writing characters out of the array boundary. With the optional argument `Flags` you can specify additional option for the input field.
+<br><br>
+In the next example we will add a text input field to your window. We use here the Flag `ImGuiInputTextFlags_EnterReturnsTrue` to receive *true* as return value from the `ImGui::InputText(...)` function when the user presses Return/Enter while he is editing the text inside the field. 
+<br><br>
+Furthermore we add a Button "Send" next to the input field. If the button is pressed or the user finalizes the text input by pressing Return/Enter inside the text field, the text from this field is printed at the console. 
+```cpp
+
+    // Create the following variables outside of the main-loop:
+    //  int RadioButtonValue = 1;
+    //  float SliderValue1 = 0.0f;
+    //  float SliderValue2 = 0.5f;
+    //  char  Text[256] = "Enter something here!";
+
+    ImGui::Begin("Control Interface", NULL, ImGuiWindowFlags_ShowBorders);
+    ImGui::BeginGroup();
+
+    // vertically aligned radio buttons
+    ImGui::RadioButton("Number 1", &RadioButtonValue, 1);
+    ImGui::RadioButton("Number 2", &RadioButtonValue, 2);
+    ImGui::RadioButton("Number 3", &RadioButtonValue, 3);
+
+    // align group 1 and group 2 horizontally
+    ImGui::SameLine(0.0f, 10.0f);
+    ImGui::BeginGroup();
+
+    ImGui::SliderFloat("Value 1", &SliderValue1, 0.0f, 10.0f);
+    ImGui::SliderFloat("Value 2", &SliderValue2, 0.1f, 0.9f);
+
+    // add the text input field with button
+    bool const IsReturnPressed = ImGui::InputText("Input", Text, 256, ImGuiInputTextFlags_EnterReturnsTrue);
+    ImGui::SameLine(0.0f, 10.0f);
+    if (IsReturnPressed || ImGui::Button("Send", ImVec2(40, 20)))
+    {
+      std::cout << "Input Text: " << Text << "\n";
+      // reset text field
+      Text[0] = '\0';
+    }    
+
+    ImGui::EndGroup();    
+    ImGui::End();
+```
+![Text Input Field](https://github.com/ZahlGraf/IrrIMGUI/blob/master/Doxygen/Images/Example2InputText.png)
+
+Please look at the [IMGUI project side](https://github.com/ocornut/imgui) to learn more about the the possibilities you have with IMGUI.
