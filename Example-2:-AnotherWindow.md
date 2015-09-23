@@ -1,5 +1,5 @@
 # IrrIMGUI Examples
-## Example 2 - Another Window
+## Example 2: Another Window
 
 The second example shows how to create a second window with elements, that control the behaviour of the Irrlicht scene. The full source code can be found in the file [examples/02.AnotherWindow/main.cpp](https://github.com/ZahlGraf/IrrIMGUI/blob/master/examples/02.AnotherWindow/main.cpp). In this description we will not look further at the Irrlicht and IMGUI initialization, but we will concentrate on the new elements compared to the first example. 
 
