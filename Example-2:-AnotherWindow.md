@@ -41,7 +41,7 @@ However this will set the size and position of the window every time these funct
 
 * **Align elements horizontally:** Normally every new element in a window is rendered directly below the element before. To order elements in a horizontal line, you can call the function ``ImGui::SameLine(float XPosition, float XSpacing)`` directly before adding a new element to tell IMGUI to draw this element in the same horizontal line like the element before. 
 <br><br>
-If the argument `XPosition` is 0, the X position of the new element follows automatically the previous element. With a value not equal to 0, you can specify a manual X position. With the argument `XSpacing` you can define a spacing between two elements in case the X position is calculated automatically. 
+If the argument `XPosition` is 0, the X position of the new element follows automatically the previous element. With a value not equal to 0, you can specify a manual X position. With the argument `XSpacing` you can define a spacing between two elements in case of the X position is calculated automatically. 
 
 ```cpp
     ImGui::Begin("Control Interface", NULL, ImGuiWindowFlags_ShowBorders);
@@ -106,7 +106,7 @@ You can simply create several groups of radio-buttons by using a different integ
 ```
 ![Radio Buttons](https://github.com/ZahlGraf/IrrIMGUI/blob/master/Doxygen/Images/Example2RadioButton.png)
 
-* **Slider elements:** To input numerical values graphically you can use slider elements. Create them with the function `ImGui::SliderFloat(char const * pLabel, float *pValue, float Min, float Max)`. The argument `pLabel` specifies the string that is rendered next to the Slider, `pValue` is a pointer to float variable where the value is stored and `Min` and `Max` are the minimum and maximum slider positions. 
+* **Slider elements:** To input numerical values graphically you can use slider elements. Create them with the function `ImGui::SliderFloat(char const * pLabel, float *pValue, float Min, float Max)`. The argument `pLabel` specifies the string that is rendered next to the Slider, `pValue` is a pointer to float variable where the value is stored in and `Min` and `Max` are the minimum and maximum slider positions. 
 ```cpp
 
     // Create the following variables outside of the main-loop:
@@ -134,7 +134,7 @@ You can simply create several groups of radio-buttons by using a different integ
 ```
 ![Slider](https://github.com/ZahlGraf/IrrIMGUI/blob/master/Doxygen/Images/Example2Slider.png)
 
-* **Text input:** To create a text input field use the function `ImGui::InputText(char const *pLabel, char * pCharArray, int ArraySize, int Flags)`. The argument `pLabel` specifies the text next to the input element. The argument `pCharArray` is a pointer to a character array, where IMGUI will store the text from the input field. With `ArraySize` you have to specify the size of that array, to prevent IMGUI from writing characters out of the array boundary. With the optional argument `Flags` you can specify additional option for the input field.
+* **Text input:** To create a text input field use the function `ImGui::InputText(char const *pLabel, char * pCharArray, int ArraySize, int Flags)`. The argument `pLabel` specifies the text next to the input element. The argument `pCharArray` is a pointer to a character array, where IMGUI will store the text from the input field. With `ArraySize` you have to specify the size of that array, to prevent IMGUI from writing characters out of the array boundary. With the optional argument `Flags` you can specify additional options for the input field.
 <br><br>
 In the next example we will add a text input field to your window. We use here the Flag `ImGuiInputTextFlags_EnterReturnsTrue` to receive *true* as return value from the `ImGui::InputText(...)` function when the user presses Return/Enter while he is editing the text inside the field. 
 <br><br>
