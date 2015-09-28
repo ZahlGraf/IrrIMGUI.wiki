@@ -75,6 +75,10 @@ The full source code can be found in the file [examples/01.HelloWorld/main.cpp](
 
     pDriver->endScene();
   }
+
+  // free up memory
+  delete pGUI;
+  pDevice->drop();
  ```
  
 * Compile and look at your first GUI element<br>
