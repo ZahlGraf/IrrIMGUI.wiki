@@ -14,10 +14,10 @@ irr::video::IImage * pSpaceX = pDriver->createImageFromFile("../../media/SpaceX.
 
 * **Create an IGUITexture object out of the image:** Unfortunately you cannot use those `irr::video::IImage` object out of the box with the GUI system. Since the image is stored inside the CPU memory and not inside the GPU memory, where IMGUI expect to find them. Thus you first need to load the images into the GPU memory by creating a texture out of them.
 <br><br>
-The IrrIMGUI library allows you to creates textures of different sources with the method `GUI.createTexture(...)` from the `CGUIHandle` class. This method will create an `IrrIMGUI::IGUITexture` object and returns a pointer to it. This texture object contains all necessary information for displaying and managing the image. 
+The IrrIMGUI library allows you to creates textures of different sources with the method `GUI->createTexture(...)` from the `CGUIHandle` class. This method will create an `IrrIMGUI::IGUITexture` object and returns a pointer to it. This texture object contains all necessary information for displaying and managing the image. 
 ```cpp
-  IrrIMGUI::IGUITexture * pSoyuzTex  = GUI.createTexture(pSoyuz);
-  IrrIMGUI::IGUITexture * pSpaceXTex = GUI.createTexture(pSpaceX);
+  IrrIMGUI::IGUITexture * pSoyuzTex  = GUI->createTexture(pSoyuz);
+  IrrIMGUI::IGUITexture * pSpaceXTex = GUI->createTexture(pSpaceX);
 ```
 
 * **Drawing the image to the screen:** After creating the `IrrIMGUI::IGUITexture` object you can use it with every IMGUI image related function that expects an `ImTextureID` object. For example to simply draw an image to the window, just use the function `ImGui::Image(ImTextureID TextureObject, ImVec2 Size)`. 
@@ -38,14 +38,14 @@ The first argument `TextureObject` is the pointer or reference to `IrrIMGUI::IGU
 
 * **Free-up the memory for images:** When you create an `irr::video::IImage` object you need to free-up the memory, when you don't need this image object anymore. In context of the IMGUI you can free-up the memory after creating an `IrrIMGUI::IGUITexture` object. Just use the method `irr::video::IImage::drop()` for deleting the object.
 <br><br>
-Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you don't need this texture anymore for your GUI (for example after the main-loop). This can be done with the `GUI.deleteTexture(IGUITexture * pGUITexture)` method of the `CIMGUIHandle` class.
+Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you don't need this texture anymore for your GUI (for example after the main-loop). This can be done with the `GUI->deleteTexture(IGUITexture * pGUITexture)` method of the `CIMGUIHandle` class.
 <br><br> When you forget to delete a created texture before shut-down the IMGUI system by destroying the last `CIMGUIHandle` instance, the IrrIMGUI library will print an error message to the console. 
 
 ```cpp
   pSoyuz->drop();
   pSpaceX->drop();
-  GUI.deleteTexture(pSoyuzTex);
-  GUI.deleteTexture(pSpaceXTex);
+  GUI->deleteTexture(pSoyuzTex);
+  GUI->deleteTexture(pSpaceXTex);
 ```
 
 * **Advanced Knowledge: Alternative sources of creating textures:** The `IrrIMGUI::IGUITexture` class is the universal handle for using all types of images inside the GUI. The `IGUIHandle::createTexture(...)` method can also create GUI textures from an `irr::video::ITexture` object from Irrlicht. Look at the [API documentation](http://zahlgraf.github.io/IrrIMGUI/class_irr_i_m_g_u_i_1_1_c_i_m_g_u_i_handle.html#CreateTextures) to understand all possibilities of creating GUI texture objects. 
