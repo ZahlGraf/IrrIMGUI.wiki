@@ -16,7 +16,7 @@ However this will set the size and position of the window every time these funct
   {
     pDriver->beginScene(true, true, irr::video::SColor(255,100,101,140));
 
-    GUI.startGUI();
+    GUI->startGUI();
 
     if (IsFirstLoop)
     {
@@ -30,7 +30,7 @@ However this will set the size and position of the window every time these funct
     ImGui::End();
 
     pSceneManager->drawAll();
-    GUI.drawAll();
+    GUI->drawAll();
 
     pDriver->endScene();
 
