@@ -38,8 +38,8 @@ The first argument `TextureObject` is the pointer or reference to `IrrIMGUI::IGU
 
 * **Free-up the memory for images:** When you create an `irr::video::IImage` object you need to free-up the memory, when you don't need this image object anymore. In context of the IMGUI you can free-up the memory after creating an `IrrIMGUI::IGUITexture` object. Just use the method `irr::video::IImage::drop()` for deleting the object.
 <br><br>
-Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you don't need this texture anymore for your GUI (for example after the main-loop). This can be done with the `GUI->deleteTexture(IGUITexture * pGUITexture)` method of the `CIMGUIHandle` class.
-<br><br> When you forget to delete a created texture before shut-down the IMGUI system by destroying the last `CIMGUIHandle` instance, the IrrIMGUI library will print an error message to the console. 
+Furthermore also the `IrrIMGUI::IGUITexture` object must be destroyed when you don't need this texture anymore for your GUI (for example after the main-loop). This can be done with the `GUI->deleteTexture(IGUITexture * pGUITexture)` method of the `IIMGUIHandle` class.
+<br><br> When you forget to delete a created texture before shut-down the IMGUI system by destroying the last `IIMGUIHandle` instance, the IrrIMGUI library will print an error message to the console. 
 
 ```cpp
   pSoyuz->drop();
