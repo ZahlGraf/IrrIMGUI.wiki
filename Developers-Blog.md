@@ -7,7 +7,7 @@
 
 At the moment I prepare a bigger change that increases the testability of IrrIMGUI. This change will not introduce fancy new features, but it will increase the stability on long term view and make it easier for projects that uses this library to check the behaviour of it's own logic.  
 
-However this will lead to a small interface break. It is not a big issue, but a version 0.3 will not run out of the box. You need to adapt your project on two points:
+However this will lead to a small interface break. It is not a big issue, but version 0.3 will not run out of the box. You need to adapt your project on two points:
 
 **1.) Factory function for IMGUI handle**
 
