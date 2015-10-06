@@ -1,6 +1,6 @@
 # Developers Blog
 
-## 06.10.2015 - A version for testability
+## <a name="20151006"></a>06.10.2015 - A version for testability
 
 > Anything not testable is useless.
 (From [Uncle Bob](http://butunclebob.com/ArticleS.UncleBob.AgilePeopleStillDontGetIt))
