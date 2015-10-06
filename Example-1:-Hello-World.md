@@ -34,7 +34,7 @@ The full source code can be found in the file [examples/01.HelloWorld/main.cpp](
 ```
 
 * **Create a GUI object:** Before you can use the GUI system, you need to create a IMGUI handle object:
- The corresponding factory functions needs a pointer to the Irrlicht device and to the event receiver, to be able to pass events to the GUI.
+ The corresponding factory function needs a pointer to the Irrlicht device and to the event receiver, to be able to pass events to the GUI.
 ```cpp
   // Create GUI object
   IIMGUIHandle * const pGUI = createIMGUI(pDevice, &EventReceiver);
