@@ -2,22 +2,22 @@
 
 ## <a name="20151008"></a>08.10.2015 - Progress on Unit Tests
 
-As I told some days ago, the version 0.3 will include unit test support. Now I will tell you some details about this. Basically I regret, that I have not added any unit test so far. But in version 0.3 I will include unit tests for the whole library, that checks ever function in the public interface. I think this is essential for further refactoring or optimizing of the internal structure. 
+As I told some days ago, the version 0.3 will include unit test support. Now I will tell you some details about this. Basically I regret, that I have not added any unit test so far. But in version 0.3 I will include unit tests for the whole library, that checks every function in the public interface. I think this is essential for further refactoring or optimizing of the internal structures. 
 
-As this should increase the stability of this lib on the mid term view, it also helps the users directly with writing their own tests. With version 0.3 the public interface will contain a full Unit Test Mock of the IMGUI handle class, that should help you as developer to reduce the complexity of your own tests. This Mock-class is prepared for [CppUTest and CppUMock}(http://cpputest.github.io/), a lightweight unit test framework. 
+As this should increase the stability of the lib, it also helps users directly when writing their own tests. With version 0.3 the public interface will contain a full Unit Test Mock of the IMGUI handle class, that should help you as developer to reduce the complexity of your own tests. This Mock-class is prepared for [CppUTest and CppUMock](http://cpputest.github.io/), a lightweight unit test framework. 
 
 **Why CppUTest/CppUMock and not another fancy unit test framework?**
 
-I had a hard job to decide for a specific unit test framework. I did not have any special requirement in my mind, except of it should be easy to use. From my daily job I'm familiar with [Unity](http://www.throwtheswitch.org/unity/) and [CMock](http://www.throwtheswitch.org/cmock/) and for my private projects I always used CppUTest with great success. However, I'm always open for new ideas, thus I decided to try out some new unit test frameworks in this project.
+I had a hard job to decide for a specific unit test framework. I did not have any special requirements in my mind, except of it should be easy to use. From my daily job I'm familiar with [Unity](http://www.throwtheswitch.org/unity/) and [CMock](http://www.throwtheswitch.org/cmock/) and for my private projects I always used CppUTest with great success. However, I'm always open for new ideas, thus I decided to try out some new unit test frameworks in this project.
 
 First of all I had a look at [Boost.Test](http://www.boost.org/doc/libs/1_59_0/libs/test/doc/html/index.html). I guess there are 10 types of C++ programmers out there: The first group loves Boost and the other group hates Boost. I am a developer who loves Boost, because it gave me for so many projects an easy way to implement complex stuff. For me Boost is some kind of unofficial standard library. And the only real disadvantage of it is the long compile time due to templates. However with a state of the art compiler like MSVC, GCC, CLang and Intel, you can easily precompile the headers to work around this. 
-This means I really wanted to use Boost.Test first, because I'm familiar with this library and it has many different assertions, that helps you to understand fails as fast as possible.
+This means I really wanted to use Boost.Test first, because I'm familiar with this library and it has many different assertions, that helps me to understand fails as fast as possible.
 However, Boost.Test shows major issues with my Eclipse Indexer, thus it shows a lot of syntax errors even if the code compiled perfectly. It seems to be a common issue with Boost.Test, that IDE indexer don't understand it correctly. 
 
-So I decided to not use Boost.Test. The next candidate on my list was [GoogleTest and GoogleMock](https://github.com/google/googletest). GoogleTest has a very verbose output, but I like it. It helps me to understand very fast what is going on. Furthermore you can easily add new functionality to it by using plugins. I implemented a memory leak detection plugin and was able to detect a small memory leak inside the IrrIMGUI library (that will be fixed with 0.3). So I would say, it was a great success?
+So I decided to not use Boost.Test. The next candidate on my list was [GoogleTest and GoogleMock](https://github.com/google/googletest). GoogleTest has a very verbose output, but I like it. It helps me to understand very fast what is going on. Furthermore you can easily add new functionality to it by using plugins. I added a memory leak detection plugin and was able to detect a small memory leak inside the IrrIMGUI library (that will be fixed with 0.3). So I would say, it was a great success?
 Unfortunately not: Even if GoogleTest is really cool, the GoogleMock framework was a major blocking point for me. It produces permanently memory leaks in my tests, since it allocates some heap data that persists across the test-boundaries. Of course these are not real memory leaks, but I did not find any way to distinguish between real memory leaks and framework related memory allocation. After one day of testing I gave up here: The GoogleMock memory allocation is a real impediment for me. 
 
-Then I had a look at [CppTest](http://cpptest.sourceforge.net/). I think this was the first available Unit Test framework for C++. And I noticed, that there was almost no maintenance done for it the last month. Furthermore the library was not easy to compile, because is misses a good portable make-system (like CMake). 
+Then I had a look at [CppTest](http://cpptest.sourceforge.net/). I think this was the first available Unit Test framework for C++. And I noticed, that there was almost no maintenance done for it the last months. Furthermore the library was not easy to compile, because it is missing a good portable make-system (like CMake). 
 
 I also looked at [FakeIt](https://github.com/eranpeer/FakeIt) and [HippoMocks](https://github.com/dascandy/hippomocks). Booth mocking frameworks are very modern and uses the latest C++11 features to create a mock out of an interface almost automatically. A really fancy idea and all the example code looks very promising. Booth are also single-header frameworks, so integrating them into your project is really easy.
 However booth seems to have major issues with x64 compile target. Unfortunately x64 is my personal primary development platform, so I simply cannot use it!
@@ -67,14 +67,14 @@ TEST(IIMGUIHandleMock, createMock)
   // just check the calls to it with the mocking framework. 
   pGUI->drop();
 
-  // This tells the IrrIMGUI factory function to create the next time a normal object. 
+  // This tells the IrrIMGUI factory function to create next time a normal object. 
   IrrIMGUI::UnitTest::IIMGUIHandleMock::disableMock();
 
   return;
 }
 ```
 
-Of course you can also create your own classes that fulfil the `IIMGUIHandle` interface. For example your own mock. In this case you can simply write your own factory function and inject this factory function into the IrrIMGUI library. For this simply use the function `IrrIMGUI::Inject::setIMGUIFactory(...)`.
+Of course you can also create your own classes that fulfil the `IIMGUIHandle` interface. For example your own mock. In this case you can simply write your own factory function and inject this factory function into the IrrIMGUI library. This can be done by using the function `IrrIMGUI::Inject::setIMGUIFactory(...)`.
 
 ```cpp
 // include header for injection feature
@@ -92,7 +92,7 @@ IrrIMGUI::Inject::setIMGUIFactory(createMyHandle);
 // This the IrrIMGUI library to use your factory function every time when your application calls createIMGUI(...)
 ```
 
-But be aware of, that you can simply decouple the IrrIMGUI dependency from your application with this Mocking-feature. But you cannot do the same with the IMGUI functions that are called directly from your application. To decouple the IMGUI dependency you must use a framework like CMock, that substitutes the IMGUI function with mock function on the linker level. 
+**Attenion:** You can easily decouple the IrrIMGUI dependency from your application with the Mocking-feature. But you cannot do the same with the IMGUI functions that are called directly from your application. To decouple the IMGUI dependency you must use a framework like [CMock](http://www.throwtheswitch.org/cmock/), that substitutes the IMGUI functions with mock-functions on linker level. 
 
 However the IrrIMGUI library mock is prepared for a situation, where you still call the correct IMGUI functions. It will pass a minimal amount of data to IMGUI, to prevent the IMGUI library from raising errors. Thus you can use the IrrIMGUI Mock and still call IMGUI functions in your application, without getting errors from IMGUI. 
 
@@ -139,9 +139,9 @@ I guess for every experienced Irrlicht developer both will look quite familiar, 
 
 There are two reasons for the first change that affects the creation of the IMGUI handle object: Having an interface of the IMGUI handle will enable the users to enhance or adapt the functionalities of the handle by inherit from this interface. For example you can create your own handle, that is a wrapper around the original handle. Maybe for spying its actions. Or you can create a mock for your unit tests.
 
-Actually the next version of IrrIMGUI will also deliver a full mock of the IMGUI handle for the CppUTest framework, so in your unit tests, you can create a object of this mock to check the calls to the handle.
+Actually the next version of IrrIMGUI will also deliver a full mock of the IMGUI handle for the CppUTest framework, so in your unit tests, you can create an object of this mock to check the calls to the handle.
 
-There is also a good reason for the second interface change that affects the deletion of the IMGUI handle object. The next version will contain a counted reference class like Irrlicht uses it. Thus you can `grab` the IMGUI handle object if another object uses it and later `drop` it, when this object does not need it anymore. When you call `drop` more times than `grab` the object will destroy itself. 
+There is also a good reason for the second interface change that affects the deletion of the IMGUI handle object. The next version will contain a counted reference class like Irrlicht uses it. Thus you can `grab` the IMGUI handle object if another object uses it and `drop` it later, when this object does not need it anymore. When you call `drop` more times than `grab` the object will destroy itself. 
 
 This is an efficient way to prevent a too early destruction of the IMGUI handle object when different other objects still uses the reference to it. 
 By the way: The IMGUI handle object will now do the same with the Irrlicht device object. Thus in version 0.3 you don't need to take care about the order of object deletion anymore. 
