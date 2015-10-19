@@ -33,6 +33,60 @@ IrrIMGUI uses the CppUTest framework for Unit Testing and Mocking. Maybe this is
 
 ## An Unit Test Example
 
+Setting up a CppUTest Unit Test is very simple. First create a source file, that contains the Unit Test Main-Function:
+
+```cpp
+// library includes
+#include <CppUTest/CommandLineTestRunner.h>
+#include <CppUTest/TestRegistry.h>
+#include <CppUTestExt/MockSupportPlugin.h>
+#include <CppUTestExt/MockSupport.h>
+
+int main(int Arguments, char const ** ppCommandLineList)
+{
+  // Add mock support to CppUTest
+  MockSupportPlugin MockPlugin;
+  TestRegistry::getCurrentRegistry()->installPlugin(&MockPlugin);
+
+  // Clean the memory inside the mock (otherwise you will see memory leaks in the first testcase)
+  mock().clear();
+
+  // Run all tests
+  return CommandLineTestRunner::RunAllTests(Arguments, ppCommandLineList);
+}
+```
+
+Then you can create other source files that contains the tests:
+
+```cpp
+// library includes
+#include <IrrIMGUI/UnitTest/UnitTest.h>
+
+TEST_GROUP(TestGroup)
+{
+  TEST_SETUP()
+  {
+    // something that should be performed before every test
+  }
+
+  TEST_TEARDOWN()
+  {
+    // something that should be performed after every test
+    // (also when the test was not successful) 
+  }
+};
+
+TEST(TestGroup, FirstTest)
+{
+  // should always pass
+  CHECK_EQUAL(false, false);
+}
+```
+
+You can create as many groups and test-function you want. In general it is better to just test a single and small feature within every test, to keep the tests as simple as possible. 
+
+For more information, please look at the [CppUTest Manual](https://cpputest.github.io/manual.html).
+
 ## Using the IMGUI Handle Mock
 
 ### Enable and Disable the Mock
