@@ -1,6 +1,15 @@
 # IrrIMGUI Unit Test Environment
 
-## Introduction
+## Index
+
+* [Introduction](#Introduction)
+* [Setup of CppUTest](#CppUTestSetup)
+* [An Unit Test Example](#UnitTestExample)
+* [Using the IMGUI Handle Mock](#IMGUIHandleMock)
+* [Using Dependency Injection](#Injection)
+* [Using the Win32 Memory Leak Detection](#MemoryLeakDetection)
+
+## <a name="Introduction"></a>Introduction
 
 With Version 0.3 the IrrIMGUI library introduced Unit-Test support. On the one hand this should help to keep the IrrIMGUI library stable, also when further features are released and on the other hand it should help developers to test projects using IrrIMGUI. 
 
@@ -13,7 +22,7 @@ Version 0.3 and above also helps developers to test their applications using Irr
 
 Furthermore the IrrIMGUI library has some tools available to help you testing: For example a very simple and easy to use memory leak detection (Visual Studio Debug Builds only - for other compilers the class has no functionality, but it will not break compiling).
 
-## Setup of CppUTest
+## <a name="CppUTestSetup"></a>Setup of CppUTest
 
 IrrIMGUI uses the CppUTest framework for Unit Testing and Mocking. Maybe this is not the most complex and fancy Unit Test and Mocking framework, but it is quite stable and it works on many systems. When you want to compile the IrrIMGUI Unit Tests, please follow these steps:
 
@@ -31,7 +40,7 @@ IrrIMGUI uses the CppUTest framework for Unit Testing and Mocking. Maybe this is
 
 **Attention:** When you build your own unit tests with CppUTests using this configuration, please take care to define the symbol `CPPUTEST_USE_MEM_LEAK_DETECTION=0` to disable the Memory Leak Detection on the CppUTest headers. Otherwise you will get link-errors since the Memory Leak Detection functions are not contained inside the CppUTest libraries. 
 
-## An Unit Test Example
+## <a name="UnitTestExample"></a>An Unit Test Example
 
 Setting up a CppUTest Unit Test is very simple. First create a source file, that contains the Unit Test Main-Function:
 
@@ -87,7 +96,7 @@ You can create as many groups and test-functions you want. In general it is bett
 
 For more information, please look at the [CppUTest Manual](https://cpputest.github.io/manual.html).
 
-## Using the IMGUI Handle Mock
+## <a name="IMGUIHandleMock"></a>Using the IMGUI Handle Mock
 
 ### Introduction
 
@@ -178,7 +187,7 @@ The IMGUI-Handle Mock contains a very small amount of functionality to setup and
 
 However you can control this behaviour of the Mock by using the functions `IrrIMGUI::UnitTest::IIMGUIHandleMock::enableIMGUICalls()` and `IrrIMGUI::UnitTest::IIMGUIHandleMock::disableIMGUICalls()`. If this functionality is disabled, the Mock will not call any IMGUI function and it will not setup any value of the IMGUI System. But this also means your application cannot use the Mock together with direct IMGUI function calls. The IMGUI-calls inside the IMGUI-Handle-Mock are enabled by default. 
 
-## Using Dependency Injection
+## <a name="Injection"></a>Using Dependency Injection
 
 Starting with Version 0.3 the IrrIMGUI library uses a factory function to create an object of the IMGUI-Handle class. In case you enable the IMGUI-Handle Mock, the same factory function will deliver an object of the IMGUI-Handle Mock instead of an object of the real IMGUI-Handle class. With this functionality you can use a Mock-class inside your application, without changing the code of your application. It helps to test the application and to reduce the dependency to the IrrIMGUI library. 
 
@@ -200,7 +209,7 @@ After enabling your own factory function, the your application will actually per
 
 The injection-header contains also a getter function, that returns the pointer to the currently used factory-function: `IrrIMGUI::Inject::getIMGUIFactory()`.
 
-## Using the Win32 Memory Leak Detection
+## <a name="MemoryLeakDetection"></a>Using the Win32 Memory Leak Detection
 
 The IrrIMGUI library includes a very basic but easy to use memory leak detection for Visual Studio that is based on the CRTDBG.h header. To activate the memory leak detection, you simply need to create an object of `IrrIMGUI::Tools::CBasicMemoryLeakDetection` from the optional header `IrrIMGUI/Tools/CBasicMemoryLeakDetection.h`. 
 
