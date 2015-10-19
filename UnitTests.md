@@ -89,13 +89,44 @@ For more information, please look at the [CppUTest Manual](https://cpputest.gith
 
 ## Using the IMGUI Handle Mock
 
+### Introduction
+
+A Mock is a function for class that looks from the outside like the original function or class. But in reality it is just a test-dummy that helps to reduce the complexity and dependencies of a test. 
+
+IrrIMGUI delivers a Mock for the `IIMGUIHandle` class. You can use this Mock, to check within your unit tests, if your application calls the `IIMGUIHandle` class in a right way. You can check the function calls that happened to this class and check the arguments that have been used. It is also possible to check the call-order and to define return values. 
+
+To use the IMGUIHandleMock, you need to include the header file `IrrIMGUI/UnitTest/IIMGUIHandleMock.h`. 
+
 ### Enable and Disable the Mock
+
+Before the Mock can be used, it needs to be enabled, to tell IrrIMGUI to create a Mock object instead of a real IrrIMGUI object. This can be done with the function `IrrIMGUI::UnitTest::IIMGUIHandleMock::enableMock();`. When you want to use the real IMGUI-Handle object again, just disable it with `IrrIMGUI::UnitTest::IIMGUIHandleMock::disableMock();`.
+
+Normally you want to use the Mock class inside a whole Unit Test Group, in this case it is a very good idea to enable the Mock inside the setup-function and to disable it inside the tear-down-function:
+
+```cpp
+TEST_GROUP(IIMGUIHandleMock)
+{
+  TEST_SETUP()
+  {
+    IrrIMGUI::UnitTest::IIMGUIHandleMock::enableMock();
+  }
+
+  TEST_TEARDOWN()
+  {
+    IrrIMGUI::UnitTest::IIMGUIHandleMock::disableMock();
+  }
+};
+```
+
+**Hint:** It is always a good idea to disable the Mock inside the tear-down-function, even when not every unit test within this group enables it. The tear-down-function is performed after every test, even when the test fails. When a test fails, it will not perform the remaining code of the test-function, thus it could happen, that the test does not disable the Mock when it fails. And this could lead to fails on further tests. Thus putting it into the tear-down function will increase the stability also in case of failing tests. 
 
 ### Expect a call to a function
 
 ### Enable or Disable IMGUI function calls
 
 ## Using Injection
+
+## Internal Assertions and CppUTest
 
 ## Using the Win32 Memory Leak Detection
 
