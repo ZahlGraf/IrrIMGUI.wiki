@@ -178,7 +178,27 @@ The IMGUI-Handle Mock contains a very small amount of functionality to setup and
 
 However you can control this behaviour of the Mock by using the functions `IrrIMGUI::UnitTest::IIMGUIHandleMock::enableIMGUICalls()` and `IrrIMGUI::UnitTest::IIMGUIHandleMock::disableIMGUICalls()`. If this functionality is disabled, the Mock will not call any IMGUI function and it will not setup any value of the IMGUI System. But this also means your application cannot use the Mock together with direct IMGUI function calls. The IMGUI-calls inside the IMGUI-Handle-Mock are enabled by default. 
 
-## Using Injection
+## Using Dependency Injection
+
+Starting with Version 0.3 the IrrIMGUI library uses a factory function to create an object of the IMGUI-Handle class. In case you enable the IMGUI-Handle Mock, the same factory function will deliver an object of the IMGUI-Handle Mock instead of an object of the real IMGUI-Handle class. With this functionality you can use a Mock-class inside your application, without changing the code of your application. It helps to test the application and to reduce the dependency to the IrrIMGUI library. 
+
+This feature in called dependency injection and it could also be used to create your own Mocks and Instances of your own IMGUI-Handle class, as long as they fulfil the IIMGUIHandle interface. The optional header file `IrrIMGUI/Inject/IrrIMGUIInject.h` contains some functions for adapting the factory-function behaviour to your needs. 
+
+**Setting a own factory function:** You can set your own factory function by using the function `IrrIMGUI::Inject::setIMGUIFactory(...)`. As an argument you must pass a function-name that fulfils the following prototype: 
+
+```cpp
+IrrIMGUI::IIMGUIHandle * dummyFactory(irr::IrrlichtDevice * pDevice, IrrIMGUI::CIMGUIEventStorage * pEventStorage, IrrIMGUI::SIMGUISettings const * pSettings)
+{
+  // create an object that is derived from IIMGUIHandle and return the pointer to it...
+  return NULL;
+}
+```
+
+After enabling your own factory function, the your application will actually perform your factory function when calling the `IrrIMGUI::createIMGUI(...)` function.
+
+**Setting the default factory function:** You can reset the injection to use the default factory function by calling `IrrIMGUI::Inject::setIMGUIFactory()` without arguments.
+
+The injection-header contains also a getter function, that returns the pointer to the currently used factory-function: `IrrIMGUI::Inject::getIMGUIFactory()`.
 
 ## Internal Assertions and CppUTest
 
