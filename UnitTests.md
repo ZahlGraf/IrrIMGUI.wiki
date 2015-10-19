@@ -120,9 +120,63 @@ TEST_GROUP(IIMGUIHandleMock)
 
 **Hint:** It is always a good idea to disable the Mock inside the tear-down-function, even when not every unit test within this group enables it. The tear-down-function is performed after every test, even when the test fails. When a test fails, it will not perform the remaining code of the test-function, thus it could happen, that the test does not disable the Mock when it fails. And this could lead to fails on further tests. Thus putting it into the tear-down function will increase the stability also in case of failing tests. 
 
-### Expect a call to a function
+### Expect a call to a IMGUI-Handle function
+
+This is a small example that shows, how to check if a certain call to a IMGUI-Handle function was done. In this case we create an IIMGUIHandle object and thus we expect a call to the constructor and destructor of the IMGUI-Handle Mock class. 
+
+```cpp
+// library includes
+#include <IrrIMGUI/UnitTest/UnitTest.h>
+#include <IrrIMGUI/UnitTest/IIMGUIHandleMock.h>
+#include <IrrIMGUI/IrrIMGUI.h>
+
+TEST_GROUP(TestGroup)
+{
+  TEST_SETUP()
+  {
+    IrrIMGUI::UnitTest::IIMGUIHandleMock::enableMock();
+  }
+
+  TEST_TEARDOWN()
+  {
+    IrrIMGUI::UnitTest::IIMGUIHandleMock::disableMock();
+  }
+};
+
+TEST(TestGroup, FirstTest)
+{
+
+  irr::IrrlichtDevice * const pDevice = irr::createDevice(irr::video::EDT_NULL);
+  IrrIMGUI::CIMGUIEventReceiver EventReceiver;
+
+  // check call to constructor with the Irrlicht device and EventReciver as pointer
+  // ignore the Settings pointer, since this is not important for this test
+  mock().expectOneCall("IIMGUIHandleMock::IIMGUIHandleMock")
+          .withParameter("pDevice",               pDevice)
+          .withParameter("pEventStorage",         &EventReceiver)
+          .ignoreOtherParameters();
+
+  // check call to destructor
+  mock().expectOneCall("IIMGUIHandleMock::~IIMGUIHandleMock");
+
+  // ignore everything else
+  mock().ignoreOtherCalls();
+
+  IrrIMGUI::IIMGUIHandle * const pGUI = IrrIMGUI::createIMGUI(pDevice, &EventReceiver);
+
+  pGUI->drop();
+  pDevice->drop();
+
+}
+```
 
 ### Enable or Disable IMGUI function calls
+
+Normally the IMGUI System expects from a Application a setup and some functions calls in the right order before you can add GUI elements inside your main-loop. These functions calls and also the IMGUI setup is done for you inside the IMGUI-Handle class. But what about the IMGUI-Handle Mock? Does it work together with the IMGUI System?
+
+The IMGUI-Handle Mock contains a very small amount of functionality to setup and call IMGUI functions, that are expected by the IMGUI system in a normal application. Thus it is possible to use the IMGUI-Handle Mock in a test that calls IMGUI functions directly. 
+
+However you can control this behaviour of the Mock by using the functions `IrrIMGUI::UnitTest::IIMGUIHandleMock::enableIMGUICalls()` and `IrrIMGUI::UnitTest::IIMGUIHandleMock::disableIMGUICalls()`. If this functionality is disabled, the Mock will not call any IMGUI function and it will not setup any value of the IMGUI System. But this also means your application cannot use the Mock together with direct IMGUI function calls. The IMGUI-calls inside the IMGUI-Handle-Mock are enabled by default. 
 
 ## Using Injection
 
