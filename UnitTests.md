@@ -200,8 +200,59 @@ After enabling your own factory function, the your application will actually per
 
 The injection-header contains also a getter function, that returns the pointer to the currently used factory-function: `IrrIMGUI::Inject::getIMGUIFactory()`.
 
-## Internal Assertions and CppUTest
-
 ## Using the Win32 Memory Leak Detection
 
+The IrrIMGUI library includes a very basic but easy to use memory leak detection for Visual Studio that is based on the CRTDBG.h header. To activate the memory leak detection, you simply need to create an object of `IrrIMGUI::Tools::CBasicMemoryLeakDetection` from the optional header `IrrIMGUI/Tools/CBasicMemoryLeakDetection.h`. 
 
+When this object is created, it stores the current memory usage and when it is destroyed, it will compare the memory usage and raise an error in case it finds differences. You can create an object of this class as the very first object in your main-function. The expectation is, that your application deletes all memory objects before your application ends and thus the memory consumption is the same like the consumption at the beginning of the main-function. Otherwise you may have a memory leak inside your application. 
+
+This is a small example, how to use the Memory Leak Detection:
+```cpp
+// library includes
+#include <IrrIMGUI/Tools/CBasicMemoryLeakDetection.h>
+
+int main(int Arguments, char const ** ppCommandLineList)
+{
+  IrrIMGUI::Tools::CBasicMemoryLeakDetection MemoryLeakDetection;
+  
+  {
+    // here is your application code...
+  }
+
+  return 0;
+}
+```
+
+IrrIMGUI also contains a Plugin for CppUTest that checks the memory consumption after every single testcase and if there is a difference, it will fail the test. For this, just load the Memory Detection Plugin inside your main-function of your tests:
+
+```cpp
+// library includes
+#include <CppUTest/CommandLineTestRunner.h>
+#include <CppUTest/TestRegistry.h>
+#include <CppUTestExt/MockSupportPlugin.h>
+#include <CppUTestExt/MockSupport.h>
+#include <IrrIMGUI/UnitTest/BasicMemoryLeakDetectionPlugin.h>
+
+int main(int Arguments, char const ** ppCommandLineList)
+{
+  // Add mock support to CppUTest
+  MockSupportPlugin MockPlugin;
+  TestRegistry::getCurrentRegistry()->installPlugin(&MockPlugin);
+
+  // Add memory leak detection plugin
+  IrrIMGUI::UnitTest::BasicMemoryLeakDetectionPlugin MemoryPlugin;
+  TestRegistry::getCurrentRegistry()->installPlugin(&MemoryPlugin);
+
+  // Clean the memory inside the mock (otherwise you will see memory leaks in the first testcase)
+  mock().clear();
+
+  // Run all tests
+  return CommandLineTestRunner::RunAllTests(Arguments, ppCommandLineList);
+}
+``` 
+
+**Attention:** The Memory Leak Detection Plugin must be loaded after the Mocking-Plugin, otherwise the internal memory allocation of the mocking-feature may lead to false-negative memory leaks. 
+
+The Memory Leak Detection works only for Visual Studio Debug builds. If you compile a release build or if you use a different compiler, the memory leak detection class is just a empty dummy-class without any functionality. You can check the definition `_ENABLE_MEMORY_LEAK_DETECTION_` inside the header `IrrIMGUI/Tools/CBasicMemoryLeakDetection.h` to verify if the memory leak detection is enabled or disabled. 
+
+For Unix you can use the tool [Valgind](http://valgrind.org/), that shows you a lot of useful debug information in case of memory leaks. 
