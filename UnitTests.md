@@ -56,7 +56,7 @@ int main(int Arguments, char const ** ppCommandLineList)
 }
 ```
 
-Then you can create other source files that contains the tests:
+Then you can create other source files that contain the tests:
 
 ```cpp
 // library includes
@@ -83,7 +83,7 @@ TEST(TestGroup, FirstTest)
 }
 ```
 
-You can create as many groups and test-function you want. In general it is better to just test a single and small feature within every test, to keep the tests as simple as possible. 
+You can create as many groups and test-functions you want. In general it is better to just test a single and small feature within every test, to keep the tests as simple as possible. 
 
 For more information, please look at the [CppUTest Manual](https://cpputest.github.io/manual.html).
 
