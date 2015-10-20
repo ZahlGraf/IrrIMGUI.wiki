@@ -203,7 +203,7 @@ IrrIMGUI::IIMGUIHandle * dummyFactory(irr::IrrlichtDevice * pDevice, IrrIMGUI::C
 }
 ```
 
-After enabling your own factory function, the your application will actually perform your factory function when calling the `IrrIMGUI::createIMGUI(...)` function.
+After enabling your own factory function, your application will actually perform your factory function when calling the `IrrIMGUI::createIMGUI(...)` function.
 
 **Setting the default factory function:** You can reset the injection to use the default factory function by calling `IrrIMGUI::Inject::setIMGUIFactory()` without arguments.
 
